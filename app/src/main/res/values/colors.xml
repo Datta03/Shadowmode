@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backgrounds -->
+    <color name="color_background">#FF121212</color>
+    <color name="color_surface">#FF1E1E1E</color>
+
+    <!-- Accent — neon purple/violet -->
+    <color name="color_accent">#FFB06EFF</color>
+    <color name="color_accent_dark">#FF8B50D4</color>
+
+    <!-- Text -->
+    <color name="color_text_primary">#FFFFFFFF</color>
+    <color name="color_text_secondary">#FF9E9E9E</color>
+
+    <!-- Misc -->
+    <color name="color_divider">#FF2A2A2A</color>
+    <color name="color_chip_bg">#FF2C2C2C</color>
+    <color name="color_error">#FFCF6679</color>
+
+    <!-- Status bar / nav bar -->
+    <color name="color_status_bar">#FF121212</color>
+</resources>

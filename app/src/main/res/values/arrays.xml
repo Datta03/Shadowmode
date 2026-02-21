@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Indian cities + major metros -->
+    <string-array name="cities">
+        <item>Mumbai</item>
+        <item>Delhi</item>
+        <item>Bengaluru</item>
+        <item>Hyderabad</item>
+        <item>Chennai</item>
+        <item>Pune</item>
+        <item>Kolkata</item>
+        <item>Ahmedabad</item>
+        <item>Jaipur</item>
+        <item>Surat</item>
+        <item>New York</item>
+        <item>London</item>
+        <item>Tokyo</item>
+        <item>Dubai</item>
+        <item>Singapore</item>
+    </string-array>
+</resources>

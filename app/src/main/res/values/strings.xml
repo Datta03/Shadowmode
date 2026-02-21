@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">ShadowMode</string>
+    <string name="tagline">Anonymous. City-bound. 24h only.</string>
+    <string name="default_city">Mumbai</string>
+
+    <!-- Compose -->
+    <string name="hint_post">What\'s happening? (30 chars)</string>
+    <string name="btn_send">Send</string>
+
+    <!-- Feed -->
+    <string name="empty_feed">No shadows here yet.\nBe the first to post.</string>
+
+    <!-- Report -->
+    <string name="cd_report">Report post</string>
+    <string name="report_success">Post reported.</string>
+
+    <!-- Errors -->
+    <string name="error_auth_failed">Sign-in failed. Retrying…</string>
+    <string name="error_empty_post">Write something first.</string>
+    <string name="error_post_too_long">Post must be 30 characters or fewer.</string>
+    <string name="error_post_failed">Couldn\'t send your post. Try again.</string>
+    <string name="error_report_failed">Report failed. Please try again.</string>
+    <string name="error_feed_failed">Couldn\'t load feed. Check your connection.</string>
+</resources>

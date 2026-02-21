@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Users Collection ───────────────────────────────────────────────────
+    // Users can only read/write their own document.
+    match /users/{userId} {
+      allow read:   if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll(
+                         ['uid','username','primaryCity','createdAt','postCount','reportCount'])
+                    && request.resource.data.uid == userId
+                    && request.resource.data.postCount == 0
+                    && request.resource.data.reportCount == 0;
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    // Prevent clients from directly setting reportCount to any value
+                    && !('reportCount' in request.resource.data.diff(resource.data).affectedKeys());
+    }
+
+    // ── Posts Collection ───────────────────────────────────────────────────
+    // Anyone authenticated can read non-hidden, non-expired posts.
+    // Only the post author can create (and only for their own uid).
+    // Report increments are allowed by any authenticated user (via transaction).
+    match /posts/{postId} {
+      // Read: authenticated + not hidden + not expired
+      allow read: if request.auth != null
+                  && resource.data.isHidden == false
+                  && resource.data.expiresAt > request.time;
+
+      // Create: authenticated, own uid, valid structure, text ≤ 30 chars
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 30
+                    && request.resource.data.isHidden == false
+                    && request.resource.data.reactionCount == 0
+                    && request.resource.data.reportCount == 0
+                    && request.resource.data.expiresAt > request.time;
+
+      // Update: allow only reportCount + isHidden changes from any auth user
+      // (for the report transaction). Author cannot change their own post text.
+      allow update: if request.auth != null
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['reportCount', 'isHidden'])
+                    && request.resource.data.reportCount == resource.data.reportCount + 1;
+
+      // Deletes not allowed from clients
+      allow delete: if false;
+    }
+  }
+}
